@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COD Order & Profit Tracker Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="top-header">
+      <div>
+        <h1>COD Order & Profit Tracker</h1>
+        <p>Manage local Cash on Delivery orders, buyer trust, WhatsApp confirmations, and profit</p>
+      </div>
+      <div class="backup-controls">
+        <button id="backup-btn" class="secondary-btn" title="Download full data backup">Backup JSON</button>
+        <label for="restore-input" class="secondary-btn" title="Restore from JSON backup">Restore JSON</label>
+        <input type="file" id="restore-input" accept=".json" hidden>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="stats-grid">
+      <div class="card">
+        <span>Total Orders</span>
+        <h2 id="total-orders">50</h2>
+      </div>
+      <div class="card">
+        <span>Pending Parcels</span>
+        <h2 id="pending-orders" class="warn-text">0</h2>
+      </div>
+      <div class="card">
+        <span>Delivered Revenue</span>
+        <h2 id="total-revenue">Rs. 0</h2>
+      </div>
+      <div class="card profit-card">
+        <span>Net Profit (Actual)</span>
+        <h2 id="net-profit">Rs. 0</h2>
+      </div>
+    </section>
+
+    <!-- Add Order Form -->
+    <section class="panel">
+      <div class="panel-header">
+        <h3>Add New COD Order</h3>
+        <button type="button" id="save-preset-btn" class="link-btn">+ Save Current Item as Preset</button>
+      </div>
+
+      <!-- Quick Product Presets -->
+      <div id="presets-bar" class="presets-bar"></div>
+
+      <form id="order-form">
+        <input type="text" id="customer-name" placeholder="Customer Name" required>
+        <input type="text" id="phone" placeholder="Phone (e.g. 03001234567)" required>
+        <input type="text" id="address" placeholder="Delivery Address / Area" required>
+        <input type="text" id="product" placeholder="Product Name & Qty" required>
+        <input type="number" id="sell-price" placeholder="COD Selling Price" min="0" required>
+        <input type="number" id="cost-price" placeholder="Product Cost" min="0" required>
+        <input type="number" id="delivery-fee" placeholder="Delivery Fee" min="0" required>
+        <button type="submit" class="primary-btn">Save Order</button>
+      </form>
+    </section>
+
+    <!-- Orders Table -->
+    <section class="panel">
+      <div class="table-toolbar">
+        <div class="filter-group">
+          <input type="text" id="search-input" placeholder="Search name, phone, or product...">
+          <select id="status-filter">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Returned">Returned</option>
+          </select>
+        </div>
+        <button id="export-btn" class="export-btn">Export CSV (Excel)</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer & Trust</th>
+              <th>Product</th>
+              <th>COD Amount</th>
+              <th>Net Profit</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        No orders match your filter. Add an order above or clear your search.
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
